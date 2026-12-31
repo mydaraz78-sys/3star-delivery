@@ -213,7 +213,7 @@ footer.site .gold{color:var(--gold);font-weight:700}
     </div>
     <div class="top-side">
       <span id="connBadge" class="badge off"><span class="dot"></span><span id="connText">○ آف لائن</span></span>
-      <a class="top-phone num" id="topPhone" href="tel:03066196461">0306-6196461</a>
+      <a class="top-phone num" id="topPhone" href="tel:03077293838">0307-7293838</a>
     </div>
   </div>
 </header>
@@ -391,7 +391,7 @@ footer.site .gold{color:var(--gold);font-weight:700}
 
 <footer class="site">
   <span class="gold">3 Star Home Delivery Service</span> · Railway Road, Shakargarh ·
-  <span class="num">0306-6196461</span><br>فون سے گھر تک — شکرگڑھ و نارووال
+  <span class="num">0307-7293838</span><br>فون سے گھر تک — شکرگڑھ و نارووال
 </footer>
 </div>
 
@@ -423,7 +423,7 @@ const firebaseConfig = {
 };
 const DEFAULT_SETTINGS = {
   businessName: "3 Star Home Delivery Service",
-  phone: "0306-6196461",
+  phone: "0307-7293838",
   address: "Railway Road, Shakargarh",
   baseUrl: "https://mydaraz78-sys.github.io/3star-delivery",
   defaultDelivery: 150,
@@ -567,6 +567,10 @@ function initFirebase(){
   db.ref("settings").on("value", snap => {
     const v = snap.val();
     if (v) state.settings = Object.assign({}, DEFAULT_SETTINGS, v);
+    if (digits(state.settings.phone) === "03066196461"){
+      state.settings.phone = DEFAULT_SETTINGS.phone;
+      db.ref("settings/phone").set(DEFAULT_SETTINGS.phone).catch(() => {});
+    }
     if (!state.settingsLoaded){
       state.settingsLoaded = true;
       $("commissionPct").value = state.settings.defaultCommission;
